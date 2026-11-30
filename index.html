@@ -47,7 +47,6 @@ a{font-size:8px;color:#fcf}
   <button onclick="tab('cad')">Já tenho conta</button>
 </div>
 
-<!-- CADASTRO (aparece na aba "Já tenho conta") -->
 <div class="box" id="cad">
   <form id="f" autocomplete="off" onsubmit="return false">
     <input id="user" placeholder="Nome do seu primeiro bichinho de estimação">
@@ -72,7 +71,6 @@ a{font-size:8px;color:#fcf}
   </form>
 </div>
 
-<!-- LOGIN (aparece na aba "Novo por aqui?") -->
 <div class="box off" id="login">
   <form id="g" autocomplete="off" onsubmit="return false">
     <input id="lu" placeholder="Usuário (aquele bichinho, lembra?)">
@@ -113,7 +111,6 @@ function tab(n) {
   ['cad', 'login', 'done'].forEach(i => $('#' + i).classList.toggle('off', i !== n));
 }
 
-// termos gigantes
 $('#terms').innerHTML = Array(80).fill('O usuário concorda, desde já, com tudo o que for escrito ou vier a ser escrito, inclusive o que não está escrito aqui.').join(' ');
 $('#terms').addEventListener('scroll', e => {
   const t = e.target;
@@ -121,7 +118,6 @@ $('#terms').addEventListener('scroll', e => {
 });
 $('#year').addEventListener('input', e => $('#yv').textContent = e.target.value);
 
-// botão que foge
 let dodges = 0;
 $('#ok').addEventListener('pointerenter', () => {
   const b = $('#ok');
@@ -129,7 +125,6 @@ $('#ok').addEventListener('pointerenter', () => {
   else b.style.transform = 'none';
 });
 
-// timer que apaga tudo
 let left = 120;
 function wipe() { $('#f').reset(); dodges = 0; $('#ok').style.transform = 'none'; $('#tc').disabled = true; $('#terms').scrollTop = 0; $('#yv').textContent = '1900'; }
 setInterval(() => {
@@ -139,7 +134,6 @@ setInterval(() => {
   }
 }, 1000);
 
-// regras de senha reveladas uma por vez
 const rules = [
   [s => s.length >= 14 && s.length <= 15, 'A senha deve ter entre 14 e 15 caracteres.'],
   [s => (s.match(/[A-Z]/g) || []).length >= 2 && (s.match(/[a-z]/g) || []).length >= 2, 'Faltam letras. Você sabe quais.'],
@@ -168,7 +162,6 @@ $('#ok').addEventListener('click', () => {
   tab('login');
 });
 
-// login
 $('#in').addEventListener('pointerenter', () => {
   const b = $('#in');
   b.style.transform = Math.random() < .4 ? `translate(${rnd(-80, 10)}px,${rnd(-40, 40)}px)` : 'none';
@@ -192,7 +185,6 @@ $('#forgot').addEventListener('click', e => {
   alert(users[u] ? 'Sua senha é: ' + users[u].p + ' (enviada também para todos os seus contatos)' : 'Usuário não encontrado, ou encontrado, não sabemos.');
 });
 
-// propaganda
 setTimeout(() => $('#ad').style.display = 'block', 4000);
 function adNo() { setTimeout(() => $('#ad').style.display = 'block', 6000); $('#ad').style.display = 'none'; }
 function adYes() { $('#ad').style.display = 'none'; say('Obrigado por assinar o Ultra Gold! R$ 49,90/mês.'); }
