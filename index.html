@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Super Digital 2000 - Cadastro e Login</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:8px 8px 150px;font-family:"Comic Sans MS","Comic Sans",cursive;background:repeating-linear-gradient(45deg,#ff00c8 0 20px,#00ffd5 20px 40px,#fff200 40px 60px);color:#7a7a00}
+.marq{overflow:hidden;white-space:nowrap;background:#000;color:#0f0;font-size:13px}
+.marq span{display:inline-block;padding-left:100%;animation:m 9s linear infinite}
+@keyframes m{to{transform:translateX(-100%)}}
+h1{font-size:30px;margin:6px 0;color:#fff200;text-shadow:2px 2px #ff00c8,-2px -2px #00f}
+.tabs{display:flex;gap:2px}
+.tabs button{flex:1;font:inherit;font-size:9px;padding:3px;background:#ccc;border:1px solid #999;color:#bbb}
+.box{background:#ffe6ff;border:6px ridge #f0f;padding:10px;margin-top:4px}
+.box.off{display:none}
+input,select{display:block;width:100%;margin:3px 0 14px;padding:5px;font:inherit;font-size:12px;background:linear-gradient(#fff,#ffd6d6);border:2px dotted #0a0;color:#ffe6ff}
+input::placeholder{color:#ffd9ff}
+input[type=checkbox]{display:inline-block;width:auto;margin:0 6px 0 0}
+input[type=range]{padding:0}
+small{display:block;font-size:8px;color:#e8c8e8;margin:-10px 0 10px}
+.terms{height:36px;overflow-y:scroll;font-size:7px;background:#fff;color:#fdf;border:1px solid #ccc;margin-bottom:6px}
+.row{font-size:9px;color:#d9a;margin-bottom:12px}
+.big{width:100%;font:inherit;font-size:22px;padding:18px;background:#0c0;color:#fff;border:3px outset #0f0;margin-top:6px}
+.tiny{font:inherit;font-size:9px;padding:2px 5px;background:#eee;color:#ddd;border:1px solid #ddd;transition:transform .15s;position:relative}
+a{font-size:8px;color:#fcf}
+#msg{position:fixed;top:0;right:0;font-size:9px;background:#fffbe0;color:#fffbe0;padding:2px 4px;z-index:5;max-width:55%;opacity:0;transition:opacity .3s}
+#msg.on{opacity:1;color:#f2e6a0}
+#timer{font-size:8px;color:#9a9;text-align:right}
+#cookie{position:fixed;left:0;right:0;bottom:0;height:22vh;background:#111;color:#fff;font-size:12px;padding:8px;z-index:6;display:flex;gap:8px;align-items:center}
+#cookie button{flex:0 0 auto;font:inherit;padding:14px;background:#fa0;border:0}
+#ad{position:fixed;inset:12% 6% auto;background:#fff200;border:8px double red;color:#c00;text-align:center;padding:14px;z-index:9;display:none}
+#ad .x{position:absolute;top:0;right:0;font-size:6px;padding:0;width:8px;height:8px;line-height:8px;background:none;border:0;color:#f6e000}
+#ad h2{margin:6px 0;font-size:22px}
+#ad .go{font:inherit;font-size:24px;padding:14px;background:red;color:#fff;border:0;width:100%}
+#ok-screen{font-size:20px;color:#a0a;text-align:center;padding:30px 0}
+</style>
+</head>
+<body>
+<div class="marq"><span>*** BEM-VINDO AO PORTAL SUPER DIGITAL 2000 *** CADASTRE-SE JA E GANHE NADA *** OFERTA POR TEMPO LIMITADO ***</span></div>
+<h1>Portal Super Digital 2000</h1>
+<div id="msg"></div>
+
+<div class="tabs">
+  <button onclick="tab('login')">Novo por aqui?</button>
+  <button onclick="tab('cad')">Já tenho conta</button>
+</div>
+
+<!-- CADASTRO (aparece na aba "Já tenho conta") -->
+<div class="box" id="cad">
+  <form id="f" autocomplete="off" onsubmit="return false">
+    <input id="user" placeholder="Nome do seu primeiro bichinho de estimação">
+    <small>Será seu nome de usuário. Pense bem.</small>
+    <input id="mailA" placeholder="Parte do e-mail antes do arroba">
+    <select id="mailB">
+      <option>@gmail.com</option><option>@hotmail.com</option><option>@yahoo.com.br</option><option>@provedor-que-voce-nao-tem.net</option>
+    </select>
+    <input id="p1" type="text" placeholder="Senha (visível para todos)">
+    <input id="p2" type="text" placeholder="Repita a senha, desta vez sem errar">
+    <div class="row">Ano de nascimento: <b id="yv">1900</b></div>
+    <input id="year" type="range" min="1900" max="2026" value="1900">
+    <input id="md" placeholder="mm/dd (formato americano, claro)">
+    <div class="row">Prove que você não é um robô: quanto é (7 × 8) − 3 + 2<sup>5</sup> ÷ 4 ?</div>
+    <input id="cap" placeholder="Resposta com 2 casas decimais e vírgula">
+    <div class="terms" id="terms"></div>
+    <div class="row"><input type="checkbox" id="tc" disabled>Li e aceito os Termos (só dá pra marcar depois de ler tudo)</div>
+    <div class="row"><input type="checkbox" id="news" checked>Não desejo não receber ofertas, newsletters e mensagens dos nossos 1.842 parceiros</div>
+    <button class="big" id="cancel" type="button" onclick="wipe()">Cancelar e apagar tudo</button>
+    <div style="text-align:right;margin-top:14px"><button class="tiny" id="ok" type="button">Cadastrar</button></div>
+    <div id="timer"></div>
+  </form>
+</div>
+
+<!-- LOGIN (aparece na aba "Novo por aqui?") -->
+<div class="box off" id="login">
+  <form id="g" autocomplete="off" onsubmit="return false">
+    <input id="lu" placeholder="Usuário (aquele bichinho, lembra?)">
+    <input id="lp" type="password" placeholder="Senha (sem botão de mostrar, boa sorte)">
+    <button class="big" type="button" onclick="tab('cad')">Voltar ao cadastro</button>
+    <div style="text-align:right;margin-top:14px"><button class="tiny" id="in" type="button">Entrar</button></div>
+    <a href="#" id="forgot">Esqueci minha senha</a>
+  </form>
+</div>
+
+<div class="box off" id="done"><div id="ok-screen"></div></div>
+
+<div id="ad">
+  <button class="x" onclick="adNo()" aria-label="fechar">x</button>
+  <h2>PLANO ULTRA GOLD!!!</h2>
+  <p>Apenas R$ 49,90 por mês. Cancelamento só por carta registrada.</p>
+  <button class="go" onclick="adYes()">FECHAR</button>
+</div>
+
+<div id="cookie">
+  <span>Usamos cookies para saber tudo sobre você, seus vizinhos e seu cachorro.</span>
+  <button onclick="this.parentNode.remove()">Aceitar tudo</button>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const rnd = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+let users = {};
+try { users = JSON.parse(localStorage.getItem('u') || '{}'); } catch (e) {}
+const save = () => { try { localStorage.setItem('u', JSON.stringify(users)); } catch (e) {} };
+
+let mt;
+function say(t) {
+  const m = $('#msg'); m.textContent = t; m.classList.add('on');
+  clearTimeout(mt); mt = setTimeout(() => m.classList.remove('on'), 2200);
+}
+function tab(n) {
+  ['cad', 'login', 'done'].forEach(i => $('#' + i).classList.toggle('off', i !== n));
+}
+
+// termos gigantes
+$('#terms').innerHTML = Array(80).fill('O usuário concorda, desde já, com tudo o que for escrito ou vier a ser escrito, inclusive o que não está escrito aqui.').join(' ');
+$('#terms').addEventListener('scroll', e => {
+  const t = e.target;
+  if (t.scrollTop + t.clientHeight >= t.scrollHeight - 2) $('#tc').disabled = false;
+});
+$('#year').addEventListener('input', e => $('#yv').textContent = e.target.value);
+
+// botão que foge
+let dodges = 0;
+$('#ok').addEventListener('pointerenter', () => {
+  const b = $('#ok');
+  if (dodges < 6) { dodges++; b.style.transform = `translate(${rnd(-90, 20)}px,${rnd(-70, 70)}px)`; }
+  else b.style.transform = 'none';
+});
+
+// timer que apaga tudo
+let left = 120;
+function wipe() { $('#f').reset(); dodges = 0; $('#ok').style.transform = 'none'; $('#tc').disabled = true; $('#terms').scrollTop = 0; $('#yv').textContent = '1900'; }
+setInterval(() => {
+  if (!$('#cad').classList.contains('off')) {
+    left--; $('#timer').textContent = 'Sessão expira em ' + left + 's';
+    if (left <= 0) { wipe(); say('Sessão expirada. Recomece.'); left = 120; }
+  }
+}, 1000);
+
+// regras de senha reveladas uma por vez
+const rules = [
+  [s => s.length >= 14 && s.length <= 15, 'A senha deve ter entre 14 e 15 caracteres.'],
+  [s => (s.match(/[A-Z]/g) || []).length >= 2 && (s.match(/[a-z]/g) || []).length >= 2, 'Faltam letras. Você sabe quais.'],
+  [s => !s.includes('@') && s.includes('#') && s.includes('!'), 'Caracteres especiais inválidos.'],
+  [s => { const d = (s.match(/\d/g) || []).map(Number); return d.length >= 3 && d.reduce((a, b) => a + b, 0) % 7 === 0; }, 'Erro 0x80004005: a combinação numérica não está em harmonia.'],
+  [s => !/(.)\1/.test(s), 'Caracteres repetidos em sequência são proibidos por segurança nacional.']
+];
+
+$('#ok').addEventListener('click', () => {
+  if (dodges < 6) return;
+  const u = $('#user').value, p = $('#p1').value;
+  const fail = t => { say(t); wipe(); };
+  if (!$('#tc').checked) return fail('Termos não aceitos.');
+  if ($('#cap').value.trim() !== '21,25') return fail('Você parece um robô.');
+  if (u.length < 17 || u.length > 19) return fail('Nome de usuário inválido.');
+  if (!/[A-Z]/.test(u)) return fail('Nome de usuário inválido (2).');
+  if (/e/i.test(u)) return fail('Esse nome de usuário contém uma letra proibida.');
+  if (!$('#mailA').value) return fail('E-mail inválido.');
+  if (+$('#year').value > 2008 || +$('#year').value < 1950) return fail('Você é jovem demais ou antigo demais.');
+  for (const [ok, why] of rules) if (!ok(p)) return fail(why);
+  if (p !== $('#p2').value) return fail('Senhas diferentes. Tudo foi apagado por segurança.');
+  users[u] = { p };
+  save();
+  say('Cadastro enviado para análise (3 a 5 dias úteis).');
+  wipe();
+  tab('login');
+});
+
+// login
+$('#in').addEventListener('pointerenter', () => {
+  const b = $('#in');
+  b.style.transform = Math.random() < .4 ? `translate(${rnd(-80, 10)}px,${rnd(-40, 40)}px)` : 'none';
+});
+$('#in').addEventListener('click', () => {
+  if (!confirm('Tem certeza que deseja tentar entrar?')) return;
+  if (!confirm('Tem MESMO certeza?')) return;
+  prompt('Pergunta de segurança: qual era a cor do seu primeiro carrinho de brinquedo em 1998?');
+  const u = $('#lu').value, p = $('#lp').value;
+  if (!users[u] || users[u].p !== p) {
+    $('#g').reset();
+    return say('Erro 500: algo deu errado. Talvez o servidor esteja com sono.');
+  }
+  $('#ok-screen').textContent = 'Login efetuado com sucesso!';
+  tab('done');
+  setTimeout(() => { $('#ok-screen').textContent = 'Sessão expirada por inatividade. Faça login novamente.'; setTimeout(() => { $('#g').reset(); tab('login'); }, 2500); }, 2500);
+});
+$('#forgot').addEventListener('click', e => {
+  e.preventDefault();
+  const u = $('#lu').value;
+  alert(users[u] ? 'Sua senha é: ' + users[u].p + ' (enviada também para todos os seus contatos)' : 'Usuário não encontrado, ou encontrado, não sabemos.');
+});
+
+// propaganda
+setTimeout(() => $('#ad').style.display = 'block', 4000);
+function adNo() { setTimeout(() => $('#ad').style.display = 'block', 6000); $('#ad').style.display = 'none'; }
+function adYes() { $('#ad').style.display = 'none'; say('Obrigado por assinar o Ultra Gold! R$ 49,90/mês.'); }
+</script>
+</body>
+</html>
